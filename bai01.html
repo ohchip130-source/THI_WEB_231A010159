@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TODO MATRIX</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:##cfe9ff; 
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.container{
+  width:95%;
+  max-width:1100px;
+  background:#cfe9ff; 
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  text-align:center;
+}
+
+.back-home{
+  margin-bottom:20px;
+}
+
+.back-home a{
+  text-decoration:none;
+  color:#0c79da;
+  font-weight:bold;
+  padding:8px 16px;
+  border:2px solid #1E90FF;
+  border-radius:8px;
+  transition: all 0.3s;
+}
+
+.back-home a:hover{
+  background:#ffd1dc;
+  color:#fff;
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:20px;
+  justify-content:center;
+}
+
+.info-col{
+  background:#fff;
+  padding:16px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+
+.info-col img{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:12px;
+}
+
+#taskName, #priority, #addTask{
+  display:block;
+  margin:8px auto;
+  padding:6px 8px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+#addTask{
+  cursor:pointer;
+  background:##ffd1dc;
+  color:#fff;
+  border:none;
+  transition:all 0.3s;
+}
+
+#addTask:hover{
+  background:#63B8FF;
+}
+
+.matrix-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.quad{
+  background:#ffd1dc; 
+  padding:12px;
+  border-radius:12px;
+  min-height:140px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+
+.quad h3{
+  margin:0 0 8px 0;
+  font-size:15px;
+  text-align:center;
+}
+
+@media (max-width:850px){
+  .layout{grid-template-columns:1fr;}
+  .matrix-grid{grid-template-columns:1fr;}
+  .info-col img{width:110px;height:110px;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="back-home">
+    <a href="index.html">← Quay lại Trang Chủ</a>
+  </div>
+
+  <div class="layout">
+
+    <aside class="info-col">
+      <img src="https://thichtrangtri.com/wp-content/uploads/2025/05/hinh-anh-con-meo-cute-1.jpg" alt="Avatar">
+      <h2>Phạm Thị Thảo Uyên</h2>
+      <p>MSSV: <strong>231A010159</strong></p>
+
+      <h3>Thêm công việc</h3>
+      <input type="text" id="taskName" placeholder="Tên công việc">
+      <select id="priority">
+        <option value="1">1 - Quan trọng & Khẩn cấp</option>
+        <option value="2">2 - Quan trọng, không khẩn cấp</option>
+        <option value="3">3 - Không quan trọng, khẩn cấp</option>
+        <option value="4">4 - Không quan trọng, không khẩn cấp</option>
+      </select>
+      <button id="addTask">Thêm</button>
+    </aside>
+
+    <section class="matrix-grid">
+      <div class="quad" id="q1"><h3>1. Quan trọng & Khẩn cấp</h3></div>
+      <div class="quad" id="q2"><h3>2. Quan trọng, không khẩn cấp</h3></div>
+      <div class="quad" id="q3"><h3>3. Không quan trọng, khẩn cấp</h3></div>
+      <div class="quad" id="q4"><h3>4. Không quan trọng, không khẩn cấp</h3></div>
+    </section>
+  </div>
+  <div class="footer">@2025 THI_WEB_231A010159</div>
+</div>
+
+<script>
+const MSSV = "231A010159";
+const lastDigit = parseInt(MSSV[MSSV.length-1]);
+const storageKey = "tasks_" + MSSV;
+let tasks = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+const addTaskBtn = document.getElementById("addTask");
+const taskNameInput = document.getElementById("taskName");
+const prioritySelect = document.getElementById("priority");
+
+function renderTasks(){
+    for(let i=1;i<=4;i++){
+        const q = document.getElementById("q"+i);
+        q.innerHTML = `<h3>${q.querySelector("h3").innerText}</h3>`;
+    }
+    tasks.forEach(t=>{
+        const q = document.getElementById("q"+t.priority);
+        const div = document.createElement("div");
+        div.textContent = t.name;
+        if(t.name.length>10){
+            div.style.color = (lastDigit%2===0) ? "red" : "blue";
+        }else{
+            div.style.color = "black";
+        }
+        q.appendChild(div);
+    });
+}
+
+addTaskBtn.addEventListener("click", ()=>{
+    const name = taskNameInput.value.trim();
+    const priority = prioritySelect.value;
+    if(name===""){ alert("Vui lòng nhập tên công việc"); return; }
+    tasks.push({name,priority});
+    localStorage.setItem(storageKey, JSON.stringify(tasks));
+    renderTasks();
+    taskNameInput.value="";
+});
+
+renderTasks();
+
+</script>
+
+</body>
+</html>

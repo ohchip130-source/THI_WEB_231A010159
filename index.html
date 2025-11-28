@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            background-color: #cfe9ff; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            background-color: #ffd1dc;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            width: 100px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #000000; 
+            margin-bottom: 20px;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .nav-links li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e90ff;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #63b8ff;
+        }
+
+        footer p {
+            color: #1e90ff;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ỨNG DỤNG QUẢN LÝ CÔNG VIỆC THÔNG MINH (TODO MATRIX)</h1>
+        </header>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="bai01.html">Bài 01</a></li>
+                <li><a href="bai02.html">Bài 02</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <p>Mục tiêu: Đánh giá kỹ năng DOM, LocalStorage, CSS Grid/Flexbox và Logic thuật toán.</p>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 THI_WEB_231A010159</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Trang index đã được tải!");
+        });
+    </script>
+</body>
+</html>
+

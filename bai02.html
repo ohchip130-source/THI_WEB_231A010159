@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Đoán Số</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#cfe9ff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.container{
+  width:95%;
+  max-width:500px;
+  background:#ffd1dc;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  text-align:center;
+}
+
+.back-home{
+  margin-bottom:20px;
+}
+
+.back-home a{
+  text-decoration:none;
+  color:#0c79da;
+  font-weight:bold;
+  padding:8px 16px;
+  border:2px solid #1E90FF;
+  border-radius:8px;
+  transition: all 0.3s;
+}
+
+.back-home a:hover{
+  background:#ffd1dc;
+  color:#fff;
+}
+
+h2{
+  margin-bottom:20px;
+}
+
+input[type=number]{
+  width:80%;
+  padding:8px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  margin-bottom:12px;
+}
+
+button{
+  padding:8px 16px;
+  border:none;
+  border-radius:6px;
+  background:#1E90FF;
+  color:#fff;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#63B8FF;
+}
+
+#result{
+  margin-top:15px;
+  font-weight:bold;
+}
+
+.footer{
+  margin-top:20px;
+  font-size:14px;
+  color:#555;
+}
+
+
+.confetti {
+  position: fixed;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  background-color: red;
+  opacity: 0.8;
+  animation: fall 3s linear infinite;
+  z-index: 9999;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg);}
+  100% { transform: translateY(100vh) rotate(360deg);}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+
+  <div class="back-home">
+    <a href="index.html">← Quay lại Trang Chủ</a>
+  </div>
+
+  <h2>Game Đoán Số (1-100)</h2>
+  <p>Nhập số bạn đoán:</p>
+  <input type="number" id="guessInput" min="1" max="100">
+  <br>
+  <button id="checkBtn">Đoán</button>
+  <p id="result"></p>
+  <p>Lần thử: <span id="attempts">0</span></p>
+
+
+  <div class="footer">@2025 THI_WEB_231A010159</div>
+</div>
+
+<script>
+
+let randomNumber = Math.floor(Math.random()*100)+1;
+let attempts = 0;
+
+const input = document.getElementById("guessInput");
+const btn = document.getElementById("checkBtn");
+const result = document.getElementById("result");
+const attemptsDisplay = document.getElementById("attempts");
+
+function createConfetti(){
+    for(let i=0;i<50;i++){
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+        confetti.style.left = Math.random()*100 + "vw";
+        confetti.style.animationDuration = (2+Math.random()*2) + "s";
+        confetti.style.width = confetti.style.height = (5+Math.random()*5)+"px";
+        document.body.appendChild(confetti);
+        setTimeout(()=>{ confetti.remove(); }, 3000);
+    }
+}
+
+btn.addEventListener("click", ()=>{
+    const guess = Number(input.value);
+    if(isNaN(guess) || guess<1 || guess>100){
+        alert("Vui lòng nhập số từ 1 đến 100!");
+        return;
+    }
+    attempts++;
+    attemptsDisplay.textContent = attempts;
+
+    if(guess > randomNumber){
+        result.textContent = "Quá cao! Bạn thử lại nhé.";
+        result.style.color = "red";
+    } else if(guess < randomNumber){
+        result.textContent = "Quá thấp! Bạn thử lại nhé.";
+        result.style.color = "red";
+    } else {
+        result.textContent = "Chính xác. Chúc mừng bạn! 🎉";
+        result.style.color = "green";
+        createConfetti();
+
+        randomNumber = Math.floor(Math.random()*100)+1;
+        attempts = 0;
+        attemptsDisplay.textContent = attempts;
+    }
+});
+</script>
+</body>
+</html>
